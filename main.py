@@ -100,3 +100,50 @@ class Routeur:
                 res += "{:^13}".format(str(ad))
             res += "\n"
         return res  
+
+
+R1=Routeur("R1", {
+    "192.168.1.0": "192.168.1.1",
+    "10.1.1.0": "10.1.1.2"
+})
+
+R2=Routeur("R2", {
+    "10.1.1.0": "10.1.1.1",
+    "10.1.2.0": "10.1.2.1",
+    "10.1.6.0": "10.1.6.1"
+})
+
+R3=Routeur("R3", {
+    "10.1.1.0": "10.1.1.1",
+    "10.1.2.0": "10.1.2.2",
+    "10.1.3.0": "10.1.3.1",
+    "10.1.4.0": "10.1.4.1"
+})
+
+R4=Routeur("R4", {
+    "10.1.3.0": "10.1.3.2",
+    "10.1.5.0": "10.1.5.1"
+})
+
+R5=Routeur("R5", {
+    "10.1.4.0": "10.1.4.2",
+    "10.1.5.0": "10.1.5.2",
+    "10.1.6.0": "10.1.6.2",
+    "10.1.7.0": "10.1.7.1"
+})
+
+R6=Routeur("R6", {
+    "10.1.7.0": "10.1.7.2",
+    "172.16.0.0": "172.16.0.1"
+})
+
+
+reseau=Reseau()
+reseau.ajouter_routeur(R1)
+reseau.ajouter_routeur(R2)
+reseau.ajouter_routeur(R3)
+reseau.ajouter_routeur(R4)
+reseau.ajouter_routeur(R5)
+reseau.ajouter_routeur(R6)
+reseau.lancer_rip()
+print(reseau)
